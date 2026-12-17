@@ -1,6 +1,7 @@
 // id|titre|année|s = série, f = film|minutes|g = pépite, m = mini-série|genres puis thèmes|résumé
 // Ne jamais changer un id : les réponses enregistrées s'y rattachent.
-export const CATALOG = `office|The Office (US)|2005|s|22||comedie romance travail mocku|Le quotidien absurde d'une agence de papier, filmé comme un documentaire.
+// S'y ajoute data/catalog.json, fabriqué chaque semaine par scripts/build-catalog.mjs.
+const BASE = `office|The Office (US)|2005|s|22||comedie romance travail mocku|Le quotidien absurde d'une agence de papier, filmé comme un documentaire.
 diplomate|La Diplomate|2023|s|50||pouvoir suspense romance politique|Une ambassadrice gère une crise mondiale et un mariage compliqué.
 got|Game of Thrones|2011|s|57||fantastique pouvoir drame violent famille guerre|Des familles nobles se disputent un trône, sans pitié.
 blacklist|Blacklist|2013|s|43||policier suspense espions complot|Un criminel recherché livre d'autres criminels au FBI.
@@ -229,3 +230,20 @@ conclave|Conclave|2024|f|120||pouvoir suspense drame politique|Des cardinaux enf
   const [id, t, y, k, m, f, g, d] = line.split('|');
   return { id, t, y, k, m: +m, gem: f.includes('g'), mini: f.includes('m'), g: g.split(' '), d };
 });
+
+const MAIN = ['comedie', 'romance', 'suspense', 'espions', 'policier', 'costumes', 'sf', 'fantastique', 'gangsters', 'pouvoir', 'drame', 'action'];
+const str = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
+// Les données viennent d'API publiques : on ne garde que des champs propres et typés
+function clean(x) {
+  const g = Array.isArray(x?.g) ? x.g.filter(v => typeof v === 'string' && /^[a-z]{2,14}$/.test(v)).slice(0, 7) : [];
+  const p = str(x?.p, 300);
+  if (!/^x-[a-z0-9-]{1,70}$/.test(x?.id) || !str(x.t, 1) || !['s', 'f'].includes(x.k) || !MAIN.includes(g[0])) return null;
+  return { id: x.id, t: str(x.t, 90), y: Number.isInteger(x.y) ? x.y : 0, k: x.k, m: Math.min(400, Math.max(1, +x.m || 45)), gem: x.gem === true, mini: x.mini === true, g, d: str(x.d, 220), p: /^https:\/\//.test(p) ? p : '' };
+}
+let extra = [];
+try {
+  const r = await fetch(new URL('data/catalog.json', import.meta.url));
+  if (r.ok) extra = (await r.json()).items.map(clean).filter(Boolean);
+} catch {}
+const ids = new Set(BASE.map(t => t.id));
+export const CATALOG = BASE.concat(extra.filter(t => !ids.has(t.id) && ids.add(t.id)));

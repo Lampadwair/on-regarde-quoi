@@ -30,7 +30,7 @@ const hash = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 function poster(t, tag = 'div') {
   const main = G[t.g[0]], alt = G[t.g[1]]?.[3] && hash(t.id) % 2 ? G[t.g[1]] : main;
   const long = Math.max(...t.t.split(/[\s-]+/).map(w => w.length)), fs = Math.min(17, 132 / long, t.t.length > 26 ? 11.5 : t.t.length > 16 ? 14 : 17);
-  return `<${tag} class="poster" aria-hidden="true" style="--p:color-mix(in oklab,${main[1]} 82%,${G[t.g[1]]?.[1] || main[1]});--pi:${main[2]};--fs:${fs.toFixed(1)}cqw;--px:${-4 - hash(t.t) % 22}%"><svg viewBox="0 0 200 200">${alt[3]}</svg><b lang="fr">${E(t.t)}</b>${POSTERS[t.id] ? `<img src="${E(POSTERS[t.id])}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}</${tag}>`;
+  return `<${tag} class="poster" aria-hidden="true" style="--p:color-mix(in oklab,${main[1]} 82%,${G[t.g[1]]?.[1] || main[1]});--pi:${main[2]};--fs:${fs.toFixed(1)}cqw;--px:${-4 - hash(t.t) % 22}%"><svg viewBox="0 0 200 200">${alt[3]}</svg><b lang="fr">${E(t.t)}</b>${POSTERS[t.id] || t.p ? `<img src="${E(POSTERS[t.id] || t.p)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}</${tag}>`;
 }
 const time = t => t.k === 'f' ? `${Math.floor(t.m / 60)} h ${String(t.m % 60).padStart(2, '0')}` : `${t.m} min`;
 const meta = t => t.k === 'f' ? `Film, ${t.y}, ${time(t)}` : `${t.mini ? 'Mini-série' : 'Série'}, ${t.y}, environ ${time(t)} par épisode`;

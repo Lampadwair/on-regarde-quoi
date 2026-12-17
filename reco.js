@@ -65,6 +65,7 @@ export function shelves(a, b) {
   take('Finies en quelques soirs', 'Des mini-séries avec une vraie fin', t => t.mini);
   take(`Plutôt pour ${a.name}`, 'Pour un soir en solo', t => sc.get(t).a - sc.get(t).b > .12, t => sc.get(t).a, 8);
   take(`Plutôt pour ${b.name}`, 'Pour un soir en solo', t => sc.get(t).b - sc.get(t).a > .12, t => sc.get(t).b, 8);
+  take('Sorties récentes', 'Depuis l\'an dernier', t => t.y >= new Date().getFullYear() - 1);
   take('Classiques à rattraper', 'Sortis avant 2012', t => t.y < 2012);
   return { hero, list: out, score: sc };
 }
