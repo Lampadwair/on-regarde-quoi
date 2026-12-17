@@ -1,0 +1,27 @@
+name: Catalogue
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 1'
+permissions:
+  contents: write
+concurrency: catalogue
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fabriquer le catalogue
+        run: node scripts/build-catalog.mjs
+        env:
+          TMDB_KEY: ${{ secrets.TMDB_KEY }}
+      - name: Enregistrer s'il a changé
+        run: |
+          git add data/catalog.json
+          if git diff --cached --quiet; then echo "Rien de nouveau."; exit 0; fi
+          git -c user.name="catalogue-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Catalogue mis à jour"
+          git push
