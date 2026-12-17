@@ -7,6 +7,8 @@ Une app pour choisir à deux un film ou une série que vous n'avez pas encore vu
 - **Liste** : les titres que vous voulez voir tous les deux.
 - **Goûts** : vos genres, vos avis et le lien pour synchroniser deux téléphones.
 
+Les affiches viennent de TVmaze (séries) et de Wikipédia (films), listées dans `posters.js`.
+
 Aucun compte ni serveur : les réponses restent dans le navigateur de chaque appareil.
 
 ## Lancer en local

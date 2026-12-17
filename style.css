@@ -37,6 +37,9 @@ input,select{width:100%;min-height:48px;border-radius:14px;background:var(--card
 .poster{position:relative;overflow:hidden;border-radius:16px;aspect-ratio:2/3;display:block;width:100%;text-align:left;padding:0;min-height:0;container-type:inline-size;color:var(--pi);background:linear-gradient(170deg,var(--p) 35%,color-mix(in oklab,var(--p) 70%,#8a1538))}
 .poster::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(255 255 255/.14)}
 .poster svg{position:absolute;width:92%;right:var(--px,-12%);bottom:-4%;height:auto;pointer-events:none}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.sw .poster img{object-fit:contain}
+.poster:has(img){background:#141416}.poster:has(img) svg,.poster:has(img) b{display:none}
 .poster b{position:absolute;inset:9cqw 9cqw auto;font-weight:800;line-height:1.02;letter-spacing:-.025em;font-size:var(--fs,15cqw);overflow-wrap:break-word}
 
 /* Pour vous */
