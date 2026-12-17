@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>On regarde quoi</title>
+<meta name="description" content="À deux, trouvez le film ou la série que vous n'avez encore jamais vu.">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="On regarde quoi">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main id="main">
+  <section id="pour" aria-label="Pour vous"></section>
+  <section id="swipe" aria-label="Swiper" hidden>
+    <header class="bar"><h1>Swiper</h1><div class="seg who" role="group" aria-label="Qui répond"></div></header>
+    <div class="seg" id="kind" role="group" aria-label="Type de titre"></div>
+    <div id="stack"></div>
+    <div id="acts">
+      <button id="no">Non</button><button id="seen">Déjà vu</button><button id="yes" class="go">Envie</button>
+    </div>
+    <div id="after" aria-live="polite"></div>
+  </section>
+  <section id="liste" aria-label="Notre liste" hidden></section>
+  <section id="gouts" aria-label="Goûts" hidden>
+    <header class="bar"><h1>Goûts</h1><div class="seg who" role="group" aria-label="Qui répond"></div></header>
+    <h2>Genres</h2><p class="sub">Un tap : j'aime. Deux taps : j'évite. Trois : neutre.</p>
+    <div class="chips" id="genres"></div>
+    <h2>Dire ce que j'ai vu</h2>
+    <label class="sub" for="q">Cherche un titre, puis donne ton avis. Plus il y en a, plus les suggestions sont justes.</label>
+    <input id="q" type="search" autocomplete="off" placeholder="Titre d'un film ou d'une série">
+    <div id="found" class="list"></div>
+    <h2>Mes réponses</h2><div id="votes" class="list"></div>
+    <h2>À deux téléphones</h2>
+    <p class="sub">Vos réponses restent sur cet appareil. Envoie-les par un lien : l'autre téléphone les ajoute aux siennes.</p>
+    <div class="stackb"><button class="go" id="share">Envoyer nos réponses</button>
+    <label class="sub" for="paste">Reçu un lien ? Colle-le ici.</label>
+    <div class="inline"><input id="paste" autocomplete="off" placeholder="Lien reçu"><button id="import">Ajouter</button></div></div>
+    <h2>Prénoms</h2>
+    <div class="inline"><input id="na" maxlength="16" aria-label="Prénom du premier profil"><input id="nb" maxlength="16" aria-label="Prénom du second profil"></div>
+  </section>
+</main>
+<nav id="tabs" aria-label="Sections">
+  <a href="#pour"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.9L20.500 11l-6.100 2.100L12 19l-2.400-5.900L3.500 11l6.100-2.100z"/></svg>Pour vous</a>
+  <a href="#swipe"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="11" height="15" rx="2.500"/><path d="M9 3h8a3 3 0 013 3v11"/></svg>Swiper</a>
+  <a href="#liste"><svg viewBox="0 0 24 24"><path d="M12 20C5 15.500 3.500 11.500 3.500 8.800A4.300 4.300 0 0112 7a4.300 4.300 0 018.500 1.800c0 2.700-1.500 6.700-8.500 11.200z"/></svg>Liste<b id="count" hidden></b></a>
+  <a href="#gouts"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="17" r="2.200"/></svg>Goûts</a>
+</nav>
+<dialog id="dlg" aria-labelledby="dtitle"><div id="scrim"></div><div id="sheet"><div id="grab"><i></i></div><div id="body"></div></div></dialog>
+<div id="toast" role="status"></div>
+<noscript>Cette app a besoin de JavaScript.</noscript>
+</body>
+</html>
